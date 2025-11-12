@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Conversor de Temperatura</title>
+</head>
+<body>
+  <h2>Conversor de Temperatura</h2>
+  <label>Valor: <input type="number" id="valorTemp" step="0.1"></label><br>
+  <label>De:
+    <select id="deUnidade">
+      <option value="c">Celsius</option>
+      <option value="f">Fahrenheit</option>
+      <option value="k">Kelvin</option>
+    </select>
+  </label>
+  <label>Para:
+    <select id="paraUnidade">
+      <option value="c">Celsius</option>
+      <option value="f">Fahrenheit</option>
+      <option value="k">Kelvin</option>
+    </select>
+  </label><br><br>
+  <button onclick="converterTemperatura()">Converter</button>
+  <p id="resultadoTemp"></p>
+
+  <script>
+    function converterTemperatura() {
+      const valor = parseFloat(document.getElementById('valorTemp').value);
+      const de = document.getElementById('deUnidade').value;
+      const para = document.getElementById('paraUnidade').value;
+      let resultado;
+
+      if (de === para) {
+        resultado = valor;
+      } else if (de === 'c' && para === 'f') {
+        resultado = (valor * 9/5) + 32;
+      } else if (de === 'c' && para === 'k') {
+        resultado = valor + 273.15;
+      } else if (de === 'f' && para === 'c') {
+        resultado = (valor - 32) * 5/9;
+      } else if (de === 'f' && para === 'k') {
+        resultado = (valor - 32) * 5/9 + 273.15;
+      } else if (de === 'k' && para === 'c') {
+        resultado = valor - 273.15;
+      } else if (de === 'k' && para === 'f') {
+        resultado = (valor - 273.15) * 9/5 + 32;
+      }
+
+      document.getElementById('resultadoTemp').innerText = 
+        `Resultado: ${resultado.toFixed(2)} ${para === 'c' ? '°C' : para === 'f' ? '°F' : 'K'}`;
+    }
+  </script>
+</body>
+</html>
